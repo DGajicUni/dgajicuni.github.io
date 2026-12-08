@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Website editor · Dejan Gajic</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="editor.css">
+  <script defer src="data/content.js"></script>
+  <script defer src="editor.js"></script>
+</head>
+<body class="editor-page">
+  <a class="skip-link" href="#editor-panels">Skip to editor</a>
+  <header class="editor-header">
+    <div class="editor-header-inner">
+      <div class="editor-brand">
+        <span class="editor-brand-mark" aria-hidden="true">DG</span>
+        <div>
+          <p class="eyebrow">Website editor</p>
+          <h1>Content manager</h1>
+          <p>Edit one section at a time. Changes are saved in this browser automatically.</p>
+        </div>
+      </div>
+      <a class="button secondary" href="index.html">View website</a>
+    </div>
+  </header>
+  <div class="editor-layout shell">
+    <aside class="editor-sidebar" aria-label="Editor sections">
+      <nav id="editor-nav"></nav>
+      <div class="editor-help">
+        <strong>Website data</strong>
+        <p id="file-mode-status" class="file-mode-status">Checking how files will be saved…</p>
+        <p>Download a backup before large changes, or restore one you saved earlier.</p>
+        <div class="editor-help-actions">
+          <button class="toolbar-more" type="button" data-action="export-json">Download backup</button>
+          <button class="toolbar-more" type="button" data-action="import-trigger">Restore backup</button>
+        </div>
+        <input id="import-file" type="file" accept=".js,.json,application/json,text/javascript" hidden>
+        <input id="paper-pdf-file" type="file" accept=".pdf,application/pdf" hidden>
+        <input id="lecture-note-pdf-file" type="file" accept=".pdf,application/pdf" hidden>
+        <input id="portrait-image-file" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" hidden>
+      </div>
+    </aside>
+    <main id="editor-panels" class="editor-main"></main>
+  </div>
+  <div class="editor-toolbar" aria-label="Editor actions">
+    <span id="editor-status" role="status">All changes saved</span>
+    <div>
+      <button class="button secondary save-now-button" type="button" data-action="save-draft">Save now</button>
+      <button class="button secondary" type="button" data-action="preview">Preview website</button>
+      <button class="button" id="save-site-files" type="button" data-action="save-site-files">Save website files</button>
+      <button class="button secondary prepare-upload-button" type="button" data-action="prepare-upload">Prepare Cyberduck folder</button>
+    </div>
+  </div>
+</body>
+</html>

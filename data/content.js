@@ -4,7 +4,8 @@ window.SITE_CONTENT = {
     "role": "Professor of Mathematical Physics",
     "universityLogo": "assets/leipzig-university.svg",
     "universityUrl": "https://www.uni-leipzig.de/en",
-    "pageDescription": "Academic website of Dejan Gajic, Professor of Mathematical Physics at Leipzig University."
+    "pageDescription": "Academic website of Dejan Gajic, Professor of Mathematical Physics at Leipzig University.",
+    "lastUpdated": "2026-12-08"
   },
   "theme": {
     "accent": "#1d6f96",
@@ -47,7 +48,7 @@ window.SITE_CONTENT = {
     "emailImage": "assets/email.png",
     "photoCredit": "Leipzig University / Swen Reichhold",
     "notice": {
-      "enabled": true,
+      "enabled": false,
       "text": "Following a cyberattack, the Leipzig University web services are currently unavailable. Please use the following email address to contact me:",
       "emailImage": "assets/temporary-email.png"
     }
@@ -154,9 +155,9 @@ window.SITE_CONTENT = {
           }
         ],
         "arxiv": "https://arxiv.org/abs/2407.04098",
-        "doi": "",
-        "journal": "",
-        "journalUrl": "",
+        "doi": "https://doi.org/10.1016/j.jfa.2026.111742",
+        "journal": "Journal of Functional Analysis (available online)",
+        "journalUrl": "https://www.sciencedirect.com/science/article/pii/S0022123626004064?via%3Dihub",
         "abstract": "We introduce a rigorous framework for defining quasinormal modes on stationary, asymptotically flat spacetimes as isolated eigenvalues of the infinitesimal generator of time translations. We consider time functions corresponding to a foliation of asymptotically hyperboloidal hypersurfaces and restrict to suitable Hilbert spaces of functions. These functions have finite Sobolev regularity in bounded regions, but need to be Gevrey-regular at null infinity. This framework is developed in the context of sub-extremal Kerr spacetimes, but also gives uniform-in-$Λ$ resolvent estimates on Kerr--de Sitter spacetimes with a small cosmological constant $Λ$. As a corollary, we also construct the meromorphic continuation (in a sector of the complex plane) of the cut-off resolvent in Kerr that is associated to the standard Boyer--Lindquist time function. The framework introduced in this paper bridges different notions of quasinormal modes found in the literature. As further applications of our methods, we prove stability of quasinormal frequencies in a sector of the complex plane, with respect to suitably small perturbations and establish convergence properties for Kerr--de Sitter quasinormal frequencies when the cosmological constant approaches zero.",
         "preprintPdf": "download/QNMKerr.pdf"
       },
@@ -1454,6 +1455,14 @@ window.SITE_CONTENT = {
     "calendarEmbed": "https://calendar.google.com/calendar/embed?height=600&wkst=2&bgcolor=%23ffffff&ctz=Europe%2FBerlin&mode=MONTH&showCalendars=0&showNav=1&showPrint=0&showTabs=0&hl=en_GB&src=OGFkYTQ4NjY2NmI2NThhMGNhNDAwNzc1YzA3NzllMTVhMzMzMDQ2MDcxZmVmZDY1NWFkZjBjZGEyN2IzYmRmMEBncm91cC5jYWxlbmRhci5nb29nbGUuY29t&color=%231d6f96",
     "calendarIcs": "https://calendar.google.com/calendar/ical/8ada486666b658a0ca400775c0779e15a333046071fefd655adf0cda27b3bdf0%40group.calendar.google.com/public/basic.ics",
     "talks": [
+      {
+        "date": "2026-12-03",
+        "speaker": "Christoph Kehle",
+        "affiliation": "University of Zürich",
+        "title": "Gravitational collapse and the extremal black hole threshold",
+        "location": "",
+        "abstract": "Extremal black holes are special solutions of the Einstein equations with maximal charge or angular momentum for a given mass. I will first discuss their formation in spherical symmetry and obstructions to their formation when the matter satisfies a local mass-charge inequality. I will then turn to the dynamics near extremal Reissner-Nordström in the spherically symmetric Einstein-Maxwell-scalar field system. For a neutral scalar field, we show that the threshold between black hole formation and non-collapsing spacetimes consists precisely of asymptotically extremal black holes. Finally, I will discuss upcoming extensions to scalar fields with small charge, including the absence of trapped surfaces in extremal black holes and a scaling law for the formation of the first trapped surface in near-extremal black holes. Based on joint works with L. Melo de Oliveira, Y. Angelopoulos, and R. Unger."
+      },
       {
         "date": "2026-10-29",
         "speaker": "Pau Figueras",

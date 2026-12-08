@@ -9,6 +9,7 @@
     ["team", "Team", "team.html"],
     ["vita", "Vita", "vita.html"]
   ];
+  var previewMode = new URLSearchParams(window.location.search).get("preview") === "1";
 
   function escapeHTML(value) {
     return String(value == null ? "" : value)
@@ -27,6 +28,7 @@
 
   function link(url, label, className) {
     var target = String(url || "");
+    if (previewMode && /^[^:?#]+\.html$/.test(target)) target += "?preview=1";
     var href = safeURL(target);
     if (!href) return escapeHTML(label);
     var external = /^(https?:)?\/\//.test(url);
@@ -34,7 +36,20 @@
       (external ? ' target="_blank" rel="noopener noreferrer"' : "") + ">" + escapeHTML(label) + "</a>";
   }
 
-  var data = window.SITE_CONTENT;
+  function getContent() {
+    var content = window.SITE_CONTENT;
+    if (previewMode) {
+      try {
+        var draft = localStorage.getItem("gajicSiteDraft");
+        if (draft) content = JSON.parse(draft);
+      } catch (error) {
+        console.warn("Could not load the editor preview.", error);
+      }
+    }
+    return content;
+  }
+
+  var data = getContent();
   var page = document.body.dataset.page || "home";
   var app = document.getElementById("app");
   var dialog;
@@ -51,7 +66,7 @@
   function renderChrome() {
     var header = document.getElementById("site-header");
     header.className = "site-header";
-    var previewSuffix = "";
+    var previewSuffix = previewMode ? "?preview=1" : "";
     header.innerHTML = '<div class="brand-banner"><div class="brand-banner-inner"><div class="brand-cluster">' +
       '<a class="university-logo" href="' + safeURL(data.meta.universityUrl || "https://www.uni-leipzig.de/en") + '" target="_blank" rel="noopener noreferrer"><img src="' + safeURL(data.meta.universityLogo || "assets/leipzig-university.svg") + '" alt="Leipzig University"></a>' +
       '<a class="identity" href="index.html' + previewSuffix + '"><strong>' + escapeHTML(data.meta.name) + '</strong><span>' + escapeHTML(data.meta.role) + '</span></a></div>' +
