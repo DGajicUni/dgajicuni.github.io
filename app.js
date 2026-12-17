@@ -9,7 +9,6 @@
     ["team", "Team", "team.html"],
     ["vita", "Vita", "vita.html"]
   ];
-  var previewMode = new URLSearchParams(window.location.search).get("preview") === "1";
 
   function escapeHTML(value) {
     return String(value == null ? "" : value)
@@ -28,7 +27,6 @@
 
   function link(url, label, className) {
     var target = String(url || "");
-    if (previewMode && /^[^:?#]+\.html$/.test(target)) target += "?preview=1";
     var href = safeURL(target);
     if (!href) return escapeHTML(label);
     var external = /^(https?:)?\/\//.test(url);
@@ -36,20 +34,7 @@
       (external ? ' target="_blank" rel="noopener noreferrer"' : "") + ">" + escapeHTML(label) + "</a>";
   }
 
-  function getContent() {
-    var content = window.SITE_CONTENT;
-    if (previewMode) {
-      try {
-        var draft = localStorage.getItem("gajicSiteDraft");
-        if (draft) content = JSON.parse(draft);
-      } catch (error) {
-        console.warn("Could not load the editor preview.", error);
-      }
-    }
-    return content;
-  }
-
-  var data = getContent();
+  var data = window.SITE_CONTENT;
   var page = document.body.dataset.page || "home";
   var app = document.getElementById("app");
   var dialog;
@@ -66,7 +51,7 @@
   function renderChrome() {
     var header = document.getElementById("site-header");
     header.className = "site-header";
-    var previewSuffix = previewMode ? "?preview=1" : "";
+    var previewSuffix = "";
     header.innerHTML = '<div class="brand-banner"><div class="brand-banner-inner"><div class="brand-cluster">' +
       '<a class="university-logo" href="' + safeURL(data.meta.universityUrl || "https://www.uni-leipzig.de/en") + '" target="_blank" rel="noopener noreferrer"><img src="' + safeURL(data.meta.universityLogo || "assets/leipzig-university.svg") + '" alt="Leipzig University"></a>' +
       '<a class="identity" href="index.html' + previewSuffix + '"><strong>' + escapeHTML(data.meta.name) + '</strong><span>' + escapeHTML(data.meta.role) + '</span></a></div>' +
@@ -182,11 +167,19 @@
 
   function renderHome() {
     var home = data.home;
+    var emailImages = [
+      ["Leipzig University", home.emailImage],
+      ["Max Planck Institute for Mathematics in the Sciences", home.mpiEmailImage]
+    ].map(function (entry) {
+      var src = safeURL(entry[1]);
+      if (!src) return "";
+      return '<div><dt>' + escapeHTML(entry[0]) + '</dt><dd><img class="email-image" src="' + src + '" alt="' + escapeHTML(entry[0]) + ' email address"></dd></div>';
+    }).join("");
     var notice = home.notice && home.notice.enabled !== false && (home.notice.text || home.notice.emailImage) ?
       '<div class="shell"><aside class="home-notice" aria-label="Temporary contact information"><p><strong>Temporary contact</strong><span>' + escapeHTML(home.notice.text || "") + (home.notice.emailImage ? '<img class="temporary-email-image" src="' + safeURL(home.notice.emailImage) + '" alt="Temporary contact email address">' : "") + '</span></p></aside></div>' : "";
     document.title = data.meta.name + " · " + data.meta.role;
     app.innerHTML = notice + '<div class="shell"><section class="home-hero"><div class="home-copy"><p class="lede home-intro">' + inlineLinks(home.intro, home.links) + '</p></div><figure class="portrait-wrap"><img class="portrait" src="' + safeURL(home.portrait) + '" alt="Portrait of ' + escapeHTML(data.meta.name) + '"><figcaption class="photo-credit">' + escapeHTML(home.photoCredit) + '</figcaption></figure></section></div>' +
-      '<section class="section"><div class="shell home-grid"><div class="info-card"><p class="eyebrow">Contact</p><address class="address">' + home.address.map(escapeHTML).join("<br>") + '<br>Office ' + escapeHTML(home.office) + '</address><img class="email-image" src="' + safeURL(home.emailImage) + '" alt="Email address"></div>' +
+      '<section class="section"><div class="shell home-grid"><div class="info-card"><p class="eyebrow">Contact</p><address class="address">' + home.address.map(escapeHTML).join("<br>") + '<br>Office ' + escapeHTML(home.office) + '</address>' + (emailImages ? '<dl class="contact-emails">' + emailImages + '</dl>' : "") + '</div>' +
       '<div class="info-card"><img class="entrance-image" src="' + safeURL(home.instituteImage) + '" alt="Entrance to the Institute for Theoretical Physics"><p class="small muted">' + escapeHTML(home.entranceNote) + "</p></div></div></section>";
   }
 

@@ -4,8 +4,7 @@ window.SITE_CONTENT = {
     "role": "Professor of Mathematical Physics",
     "universityLogo": "assets/leipzig-university.svg",
     "universityUrl": "https://www.uni-leipzig.de/en",
-    "pageDescription": "Academic website of Dejan Gajic, Professor of Mathematical Physics at Leipzig University.",
-    "lastUpdated": "2026-12-08"
+    "pageDescription": "Academic website of Dejan Gajic, Professor of Mathematical Physics at Leipzig University."
   },
   "theme": {
     "accent": "#1d6f96",
@@ -46,6 +45,7 @@ window.SITE_CONTENT = {
     "portrait": "assets/portrait.jpg",
     "instituteImage": "assets/institute-entrance.jpg",
     "emailImage": "assets/email.png",
+    "mpiEmailImage": "assets/temporary-email.png",
     "photoCredit": "Leipzig University / Swen Reichhold",
     "notice": {
       "enabled": false,
