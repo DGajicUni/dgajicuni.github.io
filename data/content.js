@@ -1456,6 +1456,14 @@ window.SITE_CONTENT = {
     "calendarIcs": "https://calendar.google.com/calendar/ical/8ada486666b658a0ca400775c0779e15a333046071fefd655adf0cda27b3bdf0%40group.calendar.google.com/public/basic.ics",
     "talks": [
       {
+        "date": "2026-12-10",
+        "speaker": "Peter Cameron",
+        "affiliation": "Imperial College London",
+        "title": "Spacetime inextendibility in spherical symmetry",
+        "location": "",
+        "abstract": "In classical general relativity, it has been shown that the interior of a dynamical black hole contains a horizon to which the spacetime metric extends continuously. However, Penrose's *strong cosmic censorship conjecture* states that in any such extension, the Christoffel symbols should blow up in a certain precise sense and hence evolution via the Einstein equations must break down. I will discuss recent work with Jan Sbierski where we study the uniqueness of continuous spacetime extensions in 1+1 dimensions and prove an inextendibility result in spherical symmetry."
+      },
+      {
         "date": "2026-12-03",
         "speaker": "Christoph Kehle",
         "affiliation": "University of Zürich",

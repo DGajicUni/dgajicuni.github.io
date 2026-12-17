@@ -272,18 +272,23 @@
 
   function talkDialog(talk) {
     var location = talkLocation(talk.location);
-    return '<p class="dialog-kicker">' + escapeHTML(formatDate(talk.date)) + '</p><h2 id="dialog-title">' + escapeHTML(talk.title) + '</h2><p class="dialog-byline"><strong>' + escapeHTML(talk.speaker) + '</strong>' + (talk.affiliation ? " · " + escapeHTML(talk.affiliation) : "") + (location ? " · " + escapeHTML(location) : "") + '</p><p class="dialog-abstract">' + escapeHTML(talk.abstract || "No abstract is currently available.") + "</p>";
+    var abstract = escapeHTML(talk.abstract || "No abstract is currently available.")
+      .replace(/(^|[\s(])\*([^*\n]+)\*(?=[\s.,;:!?)]|$)/g, "$1<em>$2</em>");
+    return '<p class="dialog-kicker">' + escapeHTML(formatDate(talk.date)) + '</p><h2 id="dialog-title">' + escapeHTML(talk.title || talk.speaker) + '</h2><p class="dialog-byline">' + (talk.title ? '<strong>' + escapeHTML(talk.speaker) + '</strong>' : "") + (talk.affiliation ? (talk.title ? " · " : "") + escapeHTML(talk.affiliation) : "") + (location ? " · " + escapeHTML(location) : "") + '</p><p class="dialog-abstract">' + abstract + "</p>";
   }
 
   function renderSeminar() {
     var seminar = data.seminar;
+    var today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
     var organisers = seminar.organisers.map(function (person) { return person.url ? link(person.url, person.name) : escapeHTML(person.name); }).join(", ");
     app.innerHTML = hero("", seminar.title || "General Relativity & PDE Seminar", "") +
       '<section class="section"><div class="shell"><div class="seminar-meta"><div class="info-card"><strong>When</strong>' + escapeHTML(seminar.time) + '</div><div class="info-card"><strong>Where</strong>' + escapeHTML(seminar.location) + '</div><div class="info-card"><strong>Organisers</strong>' + organisers + '</div></div>' + (seminar.mailingList ? '<div class="mailing-callout card"><div><h2>Mailing list</h2><p>Receive announcements about upcoming speakers and talks.</p></div>' + link(seminar.mailingList, "Subscribe to mailing list", "button") + '</div>' : "") + '</div></section>' +
       '<section class="section"><div class="shell"><div class="section-heading"><div><h2>Schedule</h2></div></div><div class="calendar-frame"><iframe src="' + safeURL(monthCalendarURL(seminar.calendarEmbed)) + '" title="Leipzig General Relativity and PDE Seminar calendar" loading="lazy"></iframe><div class="calendar-fallback">' + link(seminar.calendarIcs, "Subscribe to the calendar") + '</div></div></div></section>' +
-      '<section class="section"><div class="shell"><div class="section-heading"><div><h2>Recent & upcoming talks</h2></div></div><div class="paper-list">' + seminar.talks.map(function (talk, index) {
+      '<section class="section"><div class="shell"><div class="section-heading"><div><h2>Previous talks</h2></div></div><div class="paper-list">' + seminar.talks.map(function (talk, index) {
+        if (!talk.date || talk.date >= today) return "";
         var location = talkLocation(talk.location);
-        var inner = '<span class="talk-date">' + escapeHTML(formatDate(talk.date)) + '</span><span><h3>' + escapeHTML(talk.title) + '</h3><p><strong>' + escapeHTML(talk.speaker) + '</strong>' + (talk.affiliation ? " · " + escapeHTML(talk.affiliation) : "") + (location ? " · " + escapeHTML(location) : "") + '</p></span><span class="abstract-label">' + (talk.abstract ? "Abstract ↗" : "Details") + "</span>";
+        var metadata = [talk.title ? '<strong>' + escapeHTML(talk.speaker) + '</strong>' : "", escapeHTML(talk.affiliation), escapeHTML(location)].filter(Boolean);
+        var inner = '<span class="talk-date">' + escapeHTML(formatDate(talk.date)) + '</span><span><h3>' + escapeHTML(talk.title || talk.speaker) + '</h3>' + (metadata.length ? '<p>' + metadata.join(" · ") + '</p>' : "") + '</span>' + (talk.abstract ? '<span class="abstract-label">Abstract ↗</span>' : "");
         return talk.abstract ? '<button type="button" class="talk-card" data-talk="' + index + '">' + inner + "</button>" : '<article class="talk-card">' + inner + "</article>";
       }).join("") + '</div></div></section><section class="section"><div class="shell"><details><summary><strong>Talk archive, 2022–2024</strong></summary><ol class="archive-list">' + seminar.archive.map(function (item) { return "<li>" + escapeHTML(item) + "</li>"; }).join("") + "</ol></details></div></section>";
     app.querySelectorAll("[data-talk]").forEach(function (button) {
