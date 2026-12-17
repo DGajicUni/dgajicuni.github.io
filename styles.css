@@ -221,9 +221,7 @@ h3 { margin: 0 0 .35rem; font-size: clamp(1.16rem, 2vw, 1.42rem); }
 }
 .info-card { padding: clamp(1.3rem, 3vw, 2rem); }
 .address { margin: 0; font-style: normal; }
-.contact-emails { display: grid; gap: .75rem; margin: 1rem 0 0; }
-.contact-emails dt { color: var(--muted); font-size: .9rem; }
-.contact-emails dd { margin: .25rem 0 0; }
+.contact-emails { display: grid; gap: .1rem; margin-top: 1rem; }
 .email-image { width: min(100%, 240px); height: auto; }
 .entrance-image { width: 100%; aspect-ratio: 16 / 10; border-radius: 14px; object-fit: cover; }
 .link-list { display: flex; flex-wrap: wrap; margin: 1.4rem 0 0; padding: 0; gap: .55rem; list-style: none; }

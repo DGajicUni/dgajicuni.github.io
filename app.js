@@ -167,19 +167,16 @@
 
   function renderHome() {
     var home = data.home;
-    var emailImages = [
-      ["Leipzig University", home.emailImage],
-      ["Max Planck Institute for Mathematics in the Sciences", home.mpiEmailImage]
-    ].map(function (entry) {
-      var src = safeURL(entry[1]);
+    var emailImages = [home.emailImage, home.mpiEmailImage].map(function (path) {
+      var src = safeURL(path);
       if (!src) return "";
-      return '<div><dt>' + escapeHTML(entry[0]) + '</dt><dd><img class="email-image" src="' + src + '" alt="' + escapeHTML(entry[0]) + ' email address"></dd></div>';
+      return '<img class="email-image" src="' + src + '" alt="Email address">';
     }).join("");
     var notice = home.notice && home.notice.enabled !== false && (home.notice.text || home.notice.emailImage) ?
       '<div class="shell"><aside class="home-notice" aria-label="Temporary contact information"><p><strong>Temporary contact</strong><span>' + escapeHTML(home.notice.text || "") + (home.notice.emailImage ? '<img class="temporary-email-image" src="' + safeURL(home.notice.emailImage) + '" alt="Temporary contact email address">' : "") + '</span></p></aside></div>' : "";
     document.title = data.meta.name + " · " + data.meta.role;
     app.innerHTML = notice + '<div class="shell"><section class="home-hero"><div class="home-copy"><p class="lede home-intro">' + inlineLinks(home.intro, home.links) + '</p></div><figure class="portrait-wrap"><img class="portrait" src="' + safeURL(home.portrait) + '" alt="Portrait of ' + escapeHTML(data.meta.name) + '"><figcaption class="photo-credit">' + escapeHTML(home.photoCredit) + '</figcaption></figure></section></div>' +
-      '<section class="section"><div class="shell home-grid"><div class="info-card"><p class="eyebrow">Contact</p><address class="address">' + home.address.map(escapeHTML).join("<br>") + '<br>Office ' + escapeHTML(home.office) + '</address>' + (emailImages ? '<dl class="contact-emails">' + emailImages + '</dl>' : "") + '</div>' +
+      '<section class="section"><div class="shell home-grid"><div class="info-card"><p class="eyebrow">Contact</p><address class="address">' + home.address.map(escapeHTML).join("<br>") + '<br>Office ' + escapeHTML(home.office) + '</address>' + (emailImages ? '<div class="contact-emails">' + emailImages + '</div>' : "") + '</div>' +
       '<div class="info-card"><img class="entrance-image" src="' + safeURL(home.instituteImage) + '" alt="Entrance to the Institute for Theoretical Physics"><p class="small muted">' + escapeHTML(home.entranceNote) + "</p></div></div></section>";
   }
 

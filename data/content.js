@@ -1286,11 +1286,6 @@ window.SITE_CONTENT = {
             "note": ""
           },
           {
-            "name": "Gemma Hood",
-            "url": "https://home.uni-leipzig.de/hood/",
-            "note": ""
-          },
-          {
             "name": "Lionor Kehrberger",
             "url": "https://personal-homepages.mis.mpg.de/kehrberger/",
             "note": ""
@@ -1350,6 +1345,11 @@ window.SITE_CONTENT = {
       {
         "title": "Former members",
         "people": [
+          {
+            "name": "Gemma Hood",
+            "url": "",
+            "note": "Postdoc, 2024–2026"
+          },
           {
             "name": "Kai Uslar",
             "url": "",
